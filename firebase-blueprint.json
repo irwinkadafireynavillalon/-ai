@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User security preferences and Google account profile for Hyper A&O",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner"
+        },
+        "email": {
+          "type": "string",
+          "description": "Google account email address"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Google account display name"
+        },
+        "darkMode": {
+          "type": "boolean",
+          "description": "Whether dark metallic theme is enabled"
+        },
+        "biometricLockEnabled": {
+          "type": "boolean",
+          "description": "Whether biometric or PIN lock is enabled"
+        },
+        "floatingButtonEnabled": {
+          "type": "boolean",
+          "description": "Whether the floating AI overlay is enabled"
+        },
+        "highThinkingEnabled": {
+          "type": "boolean",
+          "description": "Whether Gemini high thinking mode is enabled"
+        },
+        "masterSecretCode": {
+          "type": "string",
+          "description": "Secret vault access code"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "darkMode",
+        "biometricLockEnabled",
+        "floatingButtonEnabled",
+        "highThinkingEnabled",
+        "masterSecretCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessageDoc": {
+      "title": "ChatMessageDoc",
+      "description": "Persisted Gemini AI chat message metadata scoped to a user",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the message owner"
+        },
+        "sender": {
+          "type": "string",
+          "enum": ["USER", "GEMINI", "SYSTEM"],
+          "description": "Message sender role"
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text content"
+        },
+        "hasImage": {
+          "type": "boolean",
+          "description": "Whether an image attachment was analyzed"
+        },
+        "videoUri": {
+          "type": "string",
+          "description": "Optional video URI reference"
+        },
+        "modelUsed": {
+          "type": "string",
+          "description": "Gemini model identifier used"
+        },
+        "highThinking": {
+          "type": "boolean",
+          "description": "Whether high thinking mode was active"
+        },
+        "autoExecutedAction": {
+          "type": "string",
+          "description": "ActionType name automatically dispatched"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "sender",
+        "text",
+        "highThinking",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private per-user profile and Hyper A&O security preferences"
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ChatMessageDoc"
+      },
+      "description": "Private per-user Gemini AI chat history messages"
+    }
+  }
+}
